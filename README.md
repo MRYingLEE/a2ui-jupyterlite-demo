@@ -37,6 +37,9 @@ kernel. The xeus-python environment is defined in
 - [`content/a2ui-js-form-submit.ipynb`](content/a2ui-js-form-submit.ipynb)
   tests the same form and callback with the JavaScript kernel. It resolves the
   adapter relative to the site, including on GitHub Pages project sites.
+- [`content/pi-coding-agent.ipynb`](content/pi-coding-agent.ipynb) tests the
+  Pi coding-agent browser bundle against the configured Agnes endpoint, with a
+  custom tool and follow-up context in either JavaScript kernel mode.
 - [`content/javascript.ipynb`](content/javascript.ipynb) continues to exercise the JavaScript kernel.
 
 The [GitHub Pages workflow](.github/workflows/deploy.yml) builds the Pyodide
@@ -64,11 +67,14 @@ it the `rpds` package and the preload file are absent and the setup cell fails
 with `ModuleNotFoundError: No module named 'rpds'`. The workflow runs this step
 after the build, and it is safe to run more than once.
 
-The wheel in [`wheels/`](wheels) and the JavaScript files in
-[`content/a2ui/`](content/a2ui) are deployment inputs. When testing a renderer
-change, rebuild and replace both from the same A2UI revision; changing the
-source checkout alone does not update the deployed site. Restart the kernels
-and refresh the browser after rebuilding.
+The wheel in [`wheels/`](wheels), the JavaScript files in [`content/a2ui/`](content/a2ui),
+and the Pi bundle in [`content/pi-coding-agent/`](content/pi-coding-agent) are
+deployment inputs. To update the Pi bundle, run `npm ci && npm run build` in
+the sibling `pi-for-javascript-kernel` checkout, then copy
+`dist/index.js` and `dist/THIRD-PARTY-LICENSES.txt` into
+`content/pi-coding-agent/`. These generated files are checked in because the
+site build does not check out the Pi package source. Restart the kernels and
+refresh the browser after rebuilding.
 
 Run the local form-parity check with
 `python -m unittest discover -s tests -p 'test_a2ui_notebooks.py'`. It compares
